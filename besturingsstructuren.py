@@ -1,6 +1,7 @@
 # ==========================================
 # Voorbeeld Opdracht
-# Gegeven zijn de variabelen a = 3 en b = 10. Evalueer met een if statement of a groter is dan b. Als dat zo is, print dan a. Als dat niet zo is, print dan b.
+# Gegeven zijn de variabelen a = 3 en b = 10. Evalueer met een if statement of a groter is dan b. Als dat zo is, print dan a.
+# Als dat niet zo is, print dan b.
 # ==========================================
 
 a = 3
@@ -13,7 +14,8 @@ else:
 
 # ==========================================
 # Opgave 1:
-# Gegeven is een int input getal_1 en getal_2 en drie print methodes. Schrijf een if statement dat controleert of getal1 een veelvoud is van getal2, andersom of dat beide getallen geen veelvoud zijn van de ander.
+# Gegeven is een int input getal_1 en getal_2 en drie print methodes. Schrijf een if statement dat controleert
+# of getal1 een veelvoud is van getal2, andersom of dat beide getallen geen veelvoud zijn van de ander.
 # Zet de juiste print methode op de goede plek in je if statement.
 # Voorbeeld goede output: 10 is een veelvoud van 5
 # ==========================================
@@ -22,7 +24,12 @@ else:
 getal_1 = int(input("voer een getal in: "))
 getal_2 = int(input("voer een getal in: "))
 
-
+if getal_1 % getal_2 == 0:
+    print(f'{getal_1} is een veelvoud van {getal_2}')
+elif getal_2 % getal_1 == 0:
+    print(f'{getal_2} is een veelvoud van {getal_1}')
+else:
+    print(f'{getal_1} en {getal_2} zijn geen veelvoud van elkaar')
 
 # ==========================================
 # Opgave 2:
@@ -38,29 +45,69 @@ getal_2 = int(input("voer een getal in: "))
 # ==========================================
 
 leeftijd = int(input("voer je leeftijd in: "))
+prijs = 12
 
+if leeftijd < 5:
+    prijs = 0
+elif leeftijd < 12:
+    prijs = prijs * 0.5
+elif leeftijd < 55:
+    prijs = prijs
+else:
+    prijs = 0
+
+print(f'Prijs voor een kaartje = {prijs}')
 
 
 # ==========================================
 # Opgave 3:
-# Schrijf een programma dat 3 gehele getallen (integers) sorteert. De willekeurige inputs worden opgeslagen in de variabelen num1, num2 en num3 (maak deze variabelen met inputs zelf aan). Schrijf een if statement die het laagste getal in num1 stopt, het middelste getal in num2 en het hoogste getal in num3.
+# Schrijf een programma dat 3 gehele getallen (integers) sorteert. De willekeurige inputs worden opgeslagen in de
+# variabelen num1, num2 en num3 (maak deze variabelen met inputs zelf aan). Schrijf een if statement die het laagste getal in num1 stopt,
+# het middelste getal in num2 en het hoogste getal in num3.
 
 # Print de variabelen in de volgorde num1, num2, num3.
 # Voorbeeld input: 3 1 2
 # Voorbeeld output: 1 2 3
 # ==========================================
 
+num1 = int(input("Voer het eerste gehele getal in : "))
+num2 = int(input("Voer het tweede gehele getal in : "))
+num3 = int(input("Voer het derde gehele getal in : "))
 
+if num1 > num2:
+    num1, num2 = num2, num1
+if num2 > num3:
+    num2, num3 = num3, num2
+if num1 > num2:
+    num1, num2 = num2, num1
+
+print(num1, num2, num3)
 
 # ==========================================
 # Opgave 4:
-# Gegeven is de variabele 'totaal' met een waarde van 0. Schrijf een programma dat herhaaldelijk een getal als input vraagt. Elk getal dat je invoert moet moet worden opgeteld bij het totaal. Als je 0 invoert moet het programma stoppen en met een print statement het totaal en het gemiddelde van de getallen afdrukken (dus totaal / aantal inputs). Als er geen getallen zijn ingevoerd moet de volgende string worden geprint: "er zijn geen getallen ingevoerd".
+# Gegeven is de variabele 'totaal' met een waarde van 0. Schrijf een programma dat herhaaldelijk een getal als input vraagt.
+# Elk getal dat je invoert moet worden opgeteld bij het totaal. Als je 0 invoert moet het programma stoppen
+# en met een print statement het totaal en het gemiddelde van de getallen afdrukken (dus totaal / aantal inputs).
+# Als er geen getallen zijn ingevoerd moet de volgende string worden geprint: "er zijn geen getallen ingevoerd".
 #
 # Voorbeeld input: 2, 4, 6, 0
 # Voorbeeld output: totaal: 12, gemiddelde: 4.0
 # ==========================================
 
 totaal = 0
+aantal_input= 0
+
+invoer = int(input("Voer een getal in: "))
+while invoer != 0:
+    totaal += invoer
+    aantal_input += 1
+    invoer = int(input("Voer een getal in: "))
+
+if aantal_input != 0:
+    gemiddelde = totaal / aantal_input
+    print(f'Het totaal is {totaal} en het gemiddelde is {gemiddelde}')
+else:
+    print("Er zijn geen getallen ingevoerd.")
 
 
 
@@ -76,6 +123,10 @@ totaal = 0
 #   3 x 5 = 15    # enz. tot en met 10
 # ==========================================
 
+factor = int(input("Integer:"))
+
+for i in range(1,11):
+    print(f'{i} x {factor} = {i * factor}')
 
 
 
